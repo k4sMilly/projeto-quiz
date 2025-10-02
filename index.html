@@ -79,12 +79,29 @@ const miniGame=document.getElementById("miniGame");
 const bestTimeDisplay=document.getElementById("bestTime");
 
 document.getElementById("quizBtn").addEventListener("click",()=>{
+  // 1. Esconde a Home Screen
   homeScreen.classList.remove("show");
-  setTimeout(()=>{homeScreen.style.display="none"; loadQuiz(); },300);
+  
+  // 2. Espera a animação e garante que a Home Suma
+  setTimeout(()=>{
+    homeScreen.style.display="none";
+    quiz.style.display="block";  // Adiciona: Garante que o Quiz fique visível
+    quiz.classList.add("show");  // Adiciona: Ativa a animação de entrada
+    loadQuiz(); // Carrega o conteúdo do Quiz
+  }, 600); // Aumentei o tempo para 600ms para garantir que a transição CSS finalize
 });
+
 document.getElementById("gameBtn").addEventListener("click",()=>{
+  // 1. Esconde a Home Screen
   homeScreen.classList.remove("show");
-  setTimeout(()=>{homeScreen.style.display="none"; loadMiniGame(); },300);
+  
+  // 2. Espera a animação e garante que a Home Suma
+  setTimeout(()=>{
+    homeScreen.style.display="none";
+    miniGame.style.display="block"; // Adiciona: Garante que o Game fique visível
+    miniGame.classList.add("show"); // Adiciona: Ativa a animação de entrada
+    loadMiniGame(); // Carrega o conteúdo do Mini Game
+  }, 600); // Aumentei o tempo para 600ms para garantir que a transição CSS finalize
 });
 
 // ===== QUIZ =====
