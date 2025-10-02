@@ -79,29 +79,12 @@ const miniGame=document.getElementById("miniGame");
 const bestTimeDisplay=document.getElementById("bestTime");
 
 document.getElementById("quizBtn").addEventListener("click",()=>{
-  // 1. Esconde a Home Screen
   homeScreen.classList.remove("show");
-  
-  // 2. Espera a animação e garante que a Home Suma
-  setTimeout(()=>{
-    homeScreen.style.display="none";
-    quiz.style.display="block";  // Adiciona: Garante que o Quiz fique visível
-    quiz.classList.add("show");  // Adiciona: Ativa a animação de entrada
-    loadQuiz(); // Carrega o conteúdo do Quiz
-  }, 600); // Aumentei o tempo para 600ms para garantir que a transição CSS finalize
+  setTimeout(()=>{homeScreen.style.display="none"; loadQuiz(); },300);
 });
-
 document.getElementById("gameBtn").addEventListener("click",()=>{
-  // 1. Esconde a Home Screen
   homeScreen.classList.remove("show");
-  
-  // 2. Espera a animação e garante que a Home Suma
-  setTimeout(()=>{
-    homeScreen.style.display="none";
-    miniGame.style.display="block"; // Adiciona: Garante que o Game fique visível
-    miniGame.classList.add("show"); // Adiciona: Ativa a animação de entrada
-    loadMiniGame(); // Carrega o conteúdo do Mini Game
-  }, 600); // Aumentei o tempo para 600ms para garantir que a transição CSS finalize
+  setTimeout(()=>{homeScreen.style.display="none"; loadMiniGame(); },300);
 });
 
 // ===== QUIZ =====
@@ -132,7 +115,7 @@ function loadQuestion(){
         <div id="progressContainer"><div id="progressBar" style="width:${(current/quizData.length)*100}%"></div></div>
         <h2>Pergunta ${current+1}: ${q.question}</h2>
         <div class="options">
-          ${q.options.map((opt,i)=> <button data-area="${q.area[i]}">${opt}</button>).join("")}
+          ${q.options.map((opt,i)=> `<button data-area="${q.area[i]}">${opt}</button>`).join("")}
         </div>
       `;
       document.querySelectorAll(".options button").forEach(btn => {
@@ -180,7 +163,7 @@ function showResult(){
   },300);
 }
 
-function restartQuiz(){ current=0; scores =  { "Tecnológica":0, "Comunicação":0, "Criativa":0, "Saúde":0, "Científica":0 }; loadQuestion(); }
+function restartQuiz(){ current=0; scores = { "Tecnológica":0, "Comunicação":0, "Criativa":0, "Saúde":0, "Científica":0 }; loadQuestion(); }
 
 // ===== MINI GAME =====
 const miniQuestions=[
@@ -218,7 +201,7 @@ function loadMGQuestion(){
   }
   const q=miniQuestions[mgCurrent];
   miniGame.innerHTML=`<h2>${q.q}</h2>
-    <div>${q.options.map(o=><button onclick="checkMGAnswer('${o}')">${o}</button>).join("")}</div>
+    <div>${q.options.map(o=>`<button onclick="checkMGAnswer('${o}')">${o}</button>`).join("")}</div>
     <p>Pontuação: ${mgScore}</p>`;
   miniGame.classList.add("show");
 }
